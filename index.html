@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Recipes Hub | Modern Recipe Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#c2410c',
+                        secondary: '#9a3412',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Outfit', 'system-ui'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#fefaf5] dark:bg-gray-900 transition-colors duration-300 flex flex-col min-h-screen">
+
+    
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/95 backdrop-blur-md border-b border-orange-100/50 dark:border-gray-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+            
+            <div class="text-2xl font-extrabold tracking-tight">
+                <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Recipes Hub</span>
+            </div>
+
+        
+            <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-full bg-orange-50 dark:bg-gray-800 flex items-center justify-center">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+
+            <nav class="nav-links hidden md:flex flex-wrap justify-center gap-2 items-center" id="navLinks">
+                <a href="#" onclick="showPage('home'); return false;" class="nav-link" data-nav="home">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>Home</span>
+                </a>
+                <a href="#" onclick="showPage('recipes'); return false;" class="nav-link" data-nav="recipes">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <span>Recipes</span>
+                </a>
+                <a href="#" onclick="showPage('favorites'); return false;" class="nav-link logged-in-only" data-nav="favorites" style="display: none;">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    <span>Favorites</span>
+                </a>
+                <a href="#" onclick="showPage('about'); return false;" class="nav-link" data-nav="about">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>About</span>
+                </a>
+                <a href="#" onclick="showPage('contact'); return false;" class="nav-link" data-nav="contact">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span>Contact</span>
+                </a>
+                <a href="#" onclick="showPage('login'); return false;" class="nav-link auth-login" data-nav="login">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                    <span>Login</span>
+                </a>
+                <a href="#" onclick="handleLogout(); return false;" class="nav-link auth-logout" data-nav="logout" style="display: none;">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <button id="darkModeToggle" class="w-10 h-10 rounded-full bg-orange-50 dark:bg-gray-800 text-primary dark:text-orange-300 flex items-center justify-center shadow-sm transition-all hover:scale-105">
+                <span class="dark:hidden">🌙</span>
+                <span class="hidden dark:inline">☀️</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-5 md:px-8 py-8 md:py-12">
+        <div id="home-page" class="page-content space-y-8">
+            <div class="bg-gradient-to-br from-orange-50 to-amber-50 dark:from-gray-800 dark:to-gray-800/60 rounded-3xl p-8 md:p-10 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 dark:text-white">Discover recipes,<br>save favorites and<br><span class="text-primary">cook with confidence</span></h1>
+                <p class="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Browse our card-based library and save the dishes you love to your account</p>
+                <button onclick="showPage('recipes')" class="mt-6 btn-primary text-white px-7 py-3 rounded-xl font-semibold shadow-md">Explore recipes →</button>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-5"> Popular recipes to try today</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="home-recipes-grid"></div>
+            </div>
+        </div>
+        <div id="recipes-page" class="page-content hidden space-y-6">
+            <div class="text-center mb-4">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white">Explore recipes</h2>
+                <p class="text-gray-500 mt-1">Browse our card-based library and save the dishes you love to your account</p>
+            </div>
+            <div class="flex flex-wrap justify-between items-center gap-4">
+                <div class="flex flex-wrap gap-3">
+                    <button data-filter="all" class="filter-chip px-5 py-2 rounded-full text-sm font-medium">All</button>
+                    <button data-filter="Breakfast" class="filter-chip px-5 py-2 rounded-full text-sm font-medium">Breakfast</button>
+                    <button data-filter="Lunch" class="filter-chip px-5 py-2 rounded-full text-sm font-medium">Lunch</button>
+                    <button data-filter="Dinner" class="filter-chip px-5 py-2 rounded-full text-sm font-medium">Dinner</button>
+                </div>
+                <input type="text" id="recipe-search" placeholder="Search recipes..." class="px-5 py-2.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 w-64 focus:ring-2 focus:ring-primary/50 outline-none">
+            </div>
+            <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <div id="favorites-page" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-6"> Your Favorite Recipes</h2>
+            <div id="favorites-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="no-favorites-msg" class="text-center py-16 text-gray-400 hidden">No favorites yet. Start adding some!</div>
+        </div>
+
+        <div id="about-page" class="page-content hidden max-w-3xl mx-auto text-center space-y-6">
+            <h1 class="text-4xl font-bold text-gray-800 dark:text-white">About Recipes Hub</h1>
+            <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            <p class="text-gray-600 dark:text-gray-300">We believe cooking brings people together. Recipes Hub was born from a passion for authentic flavors from the Himalayan mountains to your kitchen. Whether you're a beginner chef or a seasoned cook, our community-driven platform helps you discover, save and share unforgettable meals.</p>
+            <div class="grid md:grid-cols-2 gap-6 mt-6">
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm"><h3 class="text-primary font-bold text-xl"> Our Mission</h3><p class="mt-2">Empower home cooks with trusted recipes.</p></div>
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm"><h3 class="text-primary font-bold text-xl"> Community First</h3><p class="mt-2">Over 500k monthly visitors share their love.</p></div>
+            </div>
+        </div>
+
+
+        <div id="contact-page" class="page-content hidden">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-gray-800/70 rounded-2xl p-7 shadow-sm">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Contact</h2>
+                    <p class="text-gray-500 mt-1 mb-5">We would love to hear from you.</p>
+                    <p class="text-sm text-gray-500 mb-5">Send your questions, feedback or recipe ideas.</p>
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" id="contactName" placeholder="Your name" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <input type="email" id="contactEmail" placeholder="Your email" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <textarea id="contactMessage" rows="4" placeholder="Tell us what you need..." class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none resize-none"></textarea>
+                        <button type="submit" class="btn-primary text-white w-full py-3 rounded-xl font-semibold">Send message →</button>
+                        <p id="form-feedback" class="text-sm text-green-600 hidden text-center"></p>
+                    </form>
+                </div>
+                <div class="bg-white dark:bg-gray-800/70 rounded-2xl p-7 shadow-sm">
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">Contact information</h3>
+                    <p class="text-gray-500 text-sm mb-6">Reach out for support, feature requests or admin inquiries</p>
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary"></div>
+                            <div><p class="font-semibold text-gray-800 dark:text-white">Email</p><p class="text-gray-500 text-sm">support@recipeshub.local</p></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary"></div>
+                            <div><p class="font-semibold text-gray-800 dark:text-white">Phone</p><p class="text-gray-500 text-sm">+975 77 39 2528</p></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary"></div>
+                            <div><p class="font-semibold text-gray-800 dark:text-white">Location</p><p class="text-gray-500 text-sm">Thimphu, Bhutan</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="login-page" class="page-content hidden">
+            <div class="max-w-md w-full mx-auto">
+                <div id="login-form-container" class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3"></div>
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Welcome Back</h2>
+                        <p class="text-gray-500 text-sm mt-1">Sign in to your account</p>
+                    </div>
+                    <form id="loginForm" class="mt-6 space-y-4">
+                        <input type="email" id="loginEmail" placeholder="Email address" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <input type="password" id="loginPassword" placeholder="Password" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <button type="submit" class="btn-primary text-white w-full py-3 rounded-xl font-semibold">Login</button>
+                    </form>
+                    <div class="mt-4 text-center space-y-2">
+                        <button onclick="showAuthForm('signup')" class="text-primary hover:underline text-sm">Don't have an account? Sign up</button>
+                        <div>
+                            <button onclick="showAuthForm('forgot')" class="text-gray-500 hover:text-primary text-sm">Forgot password?</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="signup-form-container" class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl hidden">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3"></div>
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Create Account</h2>
+                        <p class="text-gray-500 text-sm mt-1">Join Recipes Hub today</p>
+                    </div>
+                    <form id="signupForm" class="mt-6 space-y-4">
+                        <input type="text" id="signupName" placeholder="Full name" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <input type="email" id="signupEmail" placeholder="Email address" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <input type="password" id="signupPassword" placeholder="Password" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <input type="password" id="signupConfirmPassword" placeholder="Confirm password" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <button type="submit" class="btn-primary text-white w-full py-3 rounded-xl font-semibold">Sign Up</button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <button onclick="showAuthForm('login')" class="text-primary hover:underline text-sm">Already have an account? Login</button>
+                    </div>
+                </div>
+                <div id="forgot-form-container" class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl hidden">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3"></div>
+                        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Reset Password</h2>
+                        <p class="text-gray-500 text-sm mt-1">Enter your email to reset your password</p>
+                    </div>
+                    <form id="forgotForm" class="mt-6 space-y-4">
+                        <input type="email" id="forgotEmail" placeholder="Email address" class="w-full p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 focus:border-primary outline-none">
+                        <button type="submit" class="btn-primary text-white w-full py-3 rounded-xl font-semibold">Send Reset Link</button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <button onclick="showAuthForm('login')" class="text-primary hover:underline text-sm">Back to Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-white dark:bg-gray-900 border-t border-orange-100 dark:border-gray-800 mt-16">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1">
+                    <h3 class="text-2xl font-extrabold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-3">Recipes Hub</h3>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">Browse our card-based library and save the dishes you love to your account</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Explore</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('home'); return false;" class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-sm">Home</a></li>
+                        <li><a href="#" onclick="showPage('recipes'); return false;" class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-sm">Recipes</a></li>
+                        <li><a href="#" onclick="showPage('contact'); return false;" class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-sm">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('about'); return false;" class="text-gray-500 dark:text-gray-400 hover:text-primary transition text-sm">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 dark:text-white mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><p class="text-gray-500 dark:text-gray-400 text-sm">Need help? Write to</p></li>
+                        <li><a href="mailto:support@recipeshub.local" class="text-primary hover:underline text-sm">support@recipeshub.local</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-orange-100 dark:border-gray-800 mt-8 pt-6 text-center">
+                <p class="text-gray-400 dark:text-gray-500 text-sm">© 2026 Recipes Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

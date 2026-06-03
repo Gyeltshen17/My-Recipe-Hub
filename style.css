@@ -1,0 +1,126 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+    background: #fefaf5;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #f1e4d4;
+}
+::-webkit-scrollbar-thumb {
+    background: #c2410c;
+    border-radius: 10px;
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    color: #4a4a4a;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    background: rgba(194, 65, 12, 0.08);
+    color: #c2410c;
+}
+
+.nav-link.active {
+    background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+}
+
+.dark .nav-link {
+    color: #cbd5e1;
+}
+.dark .nav-link:hover {
+    background: rgba(194, 65, 12, 0.2);
+    color: #f97316;
+}
+.dark .nav-link.active {
+    background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
+    color: white;
+}
+
+.recipe-card {
+    background: white;
+    border-radius: 24px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+}
+.dark .recipe-card {
+    background: #1f1f2a;
+    border-color: rgba(255,255,255,0.05);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
+    transition: all 0.25s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(194, 65, 12, 0.3);
+}
+
+.filter-chip {
+    background: #f0ede8;
+    color: #5a5a5a;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+.dark .filter-chip {
+    background: #2a2a35;
+    color: #cbd5e1;
+}
+.filter-chip.active {
+    background: #c2410c;
+    color: white;
+    box-shadow: 0 2px 8px rgba(194, 65, 12, 0.3);
+}
+
+.page-content {
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15);
+        z-index: 50;
+    }
+    .dark .nav-links.mobile-open {
+        background: #1e1e2a;
+    }
+}
